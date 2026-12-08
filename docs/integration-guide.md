@@ -49,6 +49,23 @@ curl -s -m 10 -H "X-API-Key: $KEY" http://mem0.llm.sqa.web.id/memories | head -c
 The LLM proxy, by contrast, serves `/v1/models` and its `/search` demands a
 `search_tool_name` parameter — if you see that, you are pointed at the wrong host.
 
+## Requisite — pin the identity before configuring (do not skip)
+
+Before you write the config or activate the provider, you MUST state a real,
+stable identity for both the user and the agent. This is a hard prerequisite, not
+an optional default:
+
+- `MEM0_USER_ID` — a real, stable id (e.g. the OS username, `rein`). **Do NOT**
+  use the literal `hermes-user`; the plugin treats it as UNSET and falls back to a
+  gateway-native id (e.g. `uid:1000`), which silently splits your memory namespace.
+- `MEM0_AGENT_ID` — the agent name that writes should be attributed to
+  (`hermes` for Hermes; `opencode` for the OpenCode patch). Defaults exist
+  (`$USER` / `opencode`), but pin them explicitly so the namespace is unambiguous
+  and multi-agent sharing is predictable.
+
+Skip this and integration "works" but memories land in an unexpected namespace and
+your searches miss them. Pin both before Step 3.
+
 ## Step 3 — Write the config
 
 Append to `~/.hermes/.env` (per active profile: `$HERMES_HOME/.env`):
@@ -63,9 +80,10 @@ MEM0_TELEMETRY=false
 Notes:
 - `MEM0_MODE` is NOT needed. The plugin picks the self-hosted backend automatically
   whenever `MEM0_HOST` is set (default mode is `platform`/cloud, but host wins).
-- `MEM0_USER_ID` MUST be a real id. The literal `hermes-user` is a placeholder the
-  plugin treats as UNSET and falls back to a gateway-native id (e.g. `uid:1000`),
-  which silently splits your memory namespace. (Pitfall 6)
+- `MEM0_USER_ID` MUST be a real id (see the Requisite above). The literal
+  `hermes-user` is a placeholder the plugin treats as UNSET and falls back to a
+  gateway-native id (e.g. `uid:1000`), which silently splits your memory namespace.
+  (Pitfall 6)
 - `MEM0_TELEMETRY=false` disables the mem0ai SDK's anonymous PostHog telemetry.
 
 ## Step 4 — Activate the provider

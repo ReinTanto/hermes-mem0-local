@@ -116,6 +116,20 @@ scripts/verify.sh
 
 ## 5. Deploy (write config + activate)
 
+**Requisite (do not skip) — pin the identity first.** Before deploying or
+activating, you MUST state a real, stable identity for both the user and the
+agent. This is a hard prerequisite, not an optional default:
+
+- `MEM0_USER_ID` — a real, stable id (e.g. `rein`). **Do NOT** use the literal
+  `hermes-user`; the plugin treats it as UNSET and falls back to a gateway-native
+  id (e.g. `uid:1000`), which silently splits your memory namespace.
+- `MEM0_AGENT_ID` — the agent name writes are attributed to (`hermes` /
+  `opencode`). Defaults exist (`$USER` / `opencode`), but pin them explicitly so the
+  namespace is unambiguous and multi-agent sharing is predictable.
+
+Skip this and deployment "works" but memories land in an unexpected namespace and
+your searches miss them. Pin both before writing the config.
+
 **Option A — the secret-safe script (recommended):**
 ```
 scripts/setup-env.sh rein     # reads the source key, writes the MEM0 block, verifies by length
@@ -131,9 +145,10 @@ MEM0_TELEMETRY=false
 
 Notes:
 - `MEM0_MODE` is **not** needed (host wins over the default platform mode).
-- `MEM0_USER_ID` **must** be a real id. The literal `hermes-user` is a placeholder
-  the plugin treats as UNSET and falls back to a gateway-native id (e.g.
-  `uid:1000`), which silently splits your memory namespace. Pin a real id.
+- `MEM0_USER_ID` **must** be a real id (see the Requisite above). The literal
+  `hermes-user` is a placeholder the plugin treats as UNSET and falls back to a
+  gateway-native id (e.g. `uid:1000`), which silently splits your memory namespace.
+  Pin a real id.
 - `MEM0_TELEMETRY=false` disables the mem0ai SDK's anonymous PostHog telemetry.
 - **Secret-redaction gotcha:** the approval layer rewrites command text matching a
   `<SECRET_NAME>=<value>` pattern and can silently store the literal `***` instead

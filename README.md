@@ -49,19 +49,23 @@ scripts/setup-env.sh              writes the ~/.hermes/.env block (secret-safe)
    scripts/verify.sh
    ```
    Expected: `200` on `/memories`, a `{"results":[...]}` body, and a live search hit.
-3. **Write the config** (or run `scripts/setup-env.sh`)
+3. **Requisite — pin the identity (do not skip).** Set a real, stable `MEM0_USER_ID`
+   (e.g. `rein`; **not** the `hermes-user` placeholder). Writes are attributed to
+   agent `hermes` (Hermes) / `opencode` (the patch); pin `MEM0_AGENT_ID` if you need
+   a specific attribution. Skip this and memories land in an unexpected namespace.
+4. **Write the config** (or run `scripts/setup-env.sh`)
    ```
    MEM0_HOST=http://mem0.llm.sqa.web.id
-   MEM0_API_KEY=<the Hermes-specific LiteLLM key>
+   MEM0_API_KEY=*** Hermes-specific LiteLLM key>
    MEM0_USER_ID=<a real, stable id, e.g. rein>
    MEM0_TELEMETRY=false
    ```
-4. **Activate the provider**
+5. **Activate the provider**
    ```
    hermes config set memory.provider mem0
    hermes memory status        # expect: Provider: mem0, available ✓
    ```
-5. **Verify end-to-end in a FRESH session** (the `mem0_*` tools only exist in
+6. **Verify end-to-end in a FRESH session** (the `mem0_*` tools only exist in
    sessions started after activation)
    ```
    hermes chat -q "Use the mem0_search tool to search for '<something known stored>'. Report the exact memory text and ID, or say NOT FOUND."
