@@ -10,7 +10,7 @@
 
 set -u
 HOST="${MEM0_HOST:-http://mem0.llm.sqa.web.id}"
-USER_ID="${MEM0_USER_ID:-rein}"
+USER_ID="${MEM0_USER_ID:-$USER}"
 
 # --- resolve the key (never print it) ---------------------------------------
 if [ "$#" -ge 1 ] && [ -n "${1:-}" ]; then

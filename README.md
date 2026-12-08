@@ -12,7 +12,7 @@ on a working setup (2026-12-07).
 | LLM proxy (NOT the Mem0 server) | `https://llm.sqa.web.id` |
 | Auth | `X-API-Key: <key>` header — a **LiteLLM key** |
 | Hermes API key | the **Hermes-specific** LiteLLM key in `~/.hermes/.env` |
-| User id | a real, stable id (e.g. `rein`) — **NOT** the placeholder `hermes-user` |
+| User id | a real, stable id (e.g. your OS username / `$USER`) — **NOT** the placeholder `hermes-user` |
 
 ## The key gotcha (read this first)
 
@@ -50,14 +50,14 @@ scripts/setup-env.sh              writes the ~/.hermes/.env block (secret-safe)
    ```
    Expected: `200` on `/memories`, a `{"results":[...]}` body, and a live search hit.
 3. **Requisite — pin the identity (do not skip).** Set a real, stable `MEM0_USER_ID`
-   (e.g. `rein`; **not** the `hermes-user` placeholder). Writes are attributed to
+   (e.g. your OS username / `$USER`; **not** the `hermes-user` placeholder). Writes are attributed to
    agent `hermes` (Hermes) / `opencode` (the patch); pin `MEM0_AGENT_ID` if you need
    a specific attribution. Skip this and memories land in an unexpected namespace.
 4. **Write the config** (or run `scripts/setup-env.sh`)
    ```
    MEM0_HOST=http://mem0.llm.sqa.web.id
    MEM0_API_KEY=*** Hermes-specific LiteLLM key>
-   MEM0_USER_ID=<a real, stable id, e.g. rein>
+   MEM0_USER_ID=<a real, stable id, e.g. your OS username>
    MEM0_TELEMETRY=false
    ```
 5. **Activate the provider**
@@ -92,7 +92,7 @@ scripts/setup-env.sh              writes the ~/.hermes/.env block (secret-safe)
   source of truth, re-verify, and re-write `MEM0_API_KEY`.
 - **`MEM0_USER_ID` must be real.** The literal `hermes-user` is a placeholder the
   plugin treats as UNSET and falls back to a gateway-native id (e.g. `uid:1000`),
-  which silently splits your memory namespace. Pin a real id (e.g. `rein`).
+  which silently splits your memory namespace. Pin a real id (e.g. your OS username).
 - **opencode is a separate client.** An opencode agent can be registered to the
   same Mem0 server, but the `@mem0/opencode-plugin` may not be active — opencode
   and Hermes do **not** share memory unless the plugin is wired up and writing.

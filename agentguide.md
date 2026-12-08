@@ -71,7 +71,7 @@ tools that talk **directly** to the self-hosted server's unversioned REST API:
 
 Config (env, with fallbacks): `MEM0_HOST` (default
 `http://mem0.llm.sqa.web.id`), `MEM0_API_KEY` (falls back to reading
-`~/.hermes/.env`), `MEM0_USER_ID` (default `$USER` or `rein`), `MEM0_AGENT_ID`
+`~/.hermes/.env`), `MEM0_USER_ID` (default `$USER`), `MEM0_AGENT_ID`
 (default `opencode`, so writes are attributed to the opencode agent).
 
 **Install the patch:**
@@ -120,7 +120,7 @@ scripts/verify.sh
 activating, you MUST state a real, stable identity for both the user and the
 agent. This is a hard prerequisite, not an optional default:
 
-- `MEM0_USER_ID` — a real, stable id (e.g. `rein`). **Do NOT** use the literal
+- `MEM0_USER_ID` — a real, stable id (e.g. your OS username). **Do NOT** use the literal
   `hermes-user`; the plugin treats it as UNSET and falls back to a gateway-native
   id (e.g. `uid:1000`), which silently splits your memory namespace.
 - `MEM0_AGENT_ID` — the agent name writes are attributed to (`hermes` /
@@ -132,14 +132,14 @@ your searches miss them. Pin both before writing the config.
 
 **Option A — the secret-safe script (recommended):**
 ```
-scripts/setup-env.sh rein     # reads the source key, writes the MEM0 block, verifies by length
+scripts/setup-env.sh <your-username>     # reads the source key, writes the MEM0 block, verifies by length
 ```
 
 **Option B — append to `~/.hermes/.env` by hand:**
 ```
 MEM0_HOST=http://mem0.llm.sqa.web.id
 MEM0_API_KEY=<the Hermes-specific LiteLLM key>
-MEM0_USER_ID=<a real, stable id, e.g. rein>
+MEM0_USER_ID=<a real, stable id, e.g. your OS username>
 MEM0_TELEMETRY=false
 ```
 

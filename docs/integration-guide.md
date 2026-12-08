@@ -55,7 +55,7 @@ Before you write the config or activate the provider, you MUST state a real,
 stable identity for both the user and the agent. This is a hard prerequisite, not
 an optional default:
 
-- `MEM0_USER_ID` — a real, stable id (e.g. the OS username, `rein`). **Do NOT**
+- `MEM0_USER_ID` — a real, stable id (e.g. your OS username). **Do NOT**
   use the literal `hermes-user`; the plugin treats it as UNSET and falls back to a
   gateway-native id (e.g. `uid:1000`), which silently splits your memory namespace.
 - `MEM0_AGENT_ID` — the agent name that writes should be attributed to

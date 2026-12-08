@@ -16,7 +16,7 @@
 //   MEM0_HOST    default http://mem0.llm.sqa.web.id
 //   MEM0_API_KEY default: read from ~/.hermes/.env (MEM0_API_KEY, then the
 //                HERMES_CUSTOM_LLM_SQA_WEB_ID_4A191BB4_API_KEY line)
-//   MEM0_USER_ID default: $USER or "rein"
+//   MEM0_USER_ID default: $USER (must be set; no hardcoded username fallback)
 //   MEM0_AGENT_ID  default: "opencode" (set on the write path so memories are
 //                attributed to the opencode agent)
 
@@ -54,7 +54,11 @@ function resolveKey(): string {
   );
 }
 function resolveUserId(): string {
-  return (process.env.MEM0_USER_ID || "").trim() || process.env.USER || "rein";
+  const v = (process.env.MEM0_USER_ID || "").trim();
+  if (v) return v;
+  const u = (process.env.USER || "").trim();
+  if (u) return u;
+  throw new Error("MEM0_USER_ID not set and $USER unavailable — set MEM0_USER_ID to a real, stable id");
 }
 function resolveAgentId(): string {
   return (process.env.MEM0_AGENT_ID || "").trim() || "opencode";
