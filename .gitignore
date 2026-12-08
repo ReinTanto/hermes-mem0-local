@@ -1,0 +1,11 @@
+# Never commit secrets or local env files
+.env
+*.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+*.swp
+*~
+tmp/
+__pycache__/
