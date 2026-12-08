@@ -27,11 +27,16 @@ here). Always verify the key against the **exact** target host before configurin
 ## Repo layout
 
 ```
-README.md                  this guide
-docs/integration-guide.md  full step-by-step reference (pitfalls, troubleshooting)
-scripts/verify.sh          health + auth + route + live-search verification
-scripts/setup-env.sh       writes the ~/.hermes/.env block (secret-safe)
+README.md                          this guide
+agentguide.md                      AGENT guide: install + deploy the plugin, the patch, connect to the server
+docs/integration-guide.md          full step-by-step reference (pitfalls, troubleshooting)
+plugins/mem0-selfhosted/index.ts   the patch: self-hosted V2 plugin (replaces the cloud-only @mem0/opencode-plugin)
+scripts/verify.sh                  health + auth + route + live-search verification
+scripts/setup-env.sh              writes the ~/.hermes/.env block (secret-safe)
 ```
+
+> **Agents:** read [`agentguide.md`](agentguide.md) for the full install → deploy →
+> verify walkthrough, including the OpenCode patch and the LiteLLM key gotcha.
 
 ## Quick start
 
